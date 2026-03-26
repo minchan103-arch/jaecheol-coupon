@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>제철삼촌 - 특별한 선물</title>
+<meta property="og:title" content="제철삼촌에서 선물이 도착했어요">
+<meta property="og:description" content="조카님을 위한 특별한 3,000원 할인 쿠폰, 탭해서 열어보세요!">
+<meta property="og:image" content="/og-image.svg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="제철삼촌에서 선물이 도착했어요">
+<meta name="twitter:description" content="조카님을 위한 특별한 3,000원 할인 쿠폰">
+<meta name="twitter:image" content="/og-image.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100dvh;
+    background: #111;
+    overflow: hidden;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 50% 30%, rgba(255,73,16,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse at 50% 80%, rgba(255,120,60,0.05) 0%, transparent 50%);
+    pointer-events: none;
+  }
+  .before-open {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100dvh;
+    width: 100%;
+    gap: 12px;
+    padding: 20px 20px;
+    transition: opacity 0.5s, transform 0.5s;
+    position: relative;
+    z-index: 10;
+  }
+  .opened .before-open {
+    opacity: 0;
+    transform: scale(0.8) translateY(-40px);
+    pointer-events: none;
+    position: absolute;
+  }
+  .welcome-msg {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 0;
+  }
+  .welcome-sub {
+    font-size: 20px;
+    font-weight: 300;
+    color: rgba(255,180,120,0.6);
+    letter-spacing: 5px;
+    animation: fadeInUp 0.8s ease-out 0.3s both;
+  }
+  .welcome-main {
+    font-size: 32px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.9);
+    letter-spacing: 2px;
+    animation: fadeInUp 0.8s ease-out 0.6s both;
+  }
+  .welcome-sub2 {
+    font-size: 20px;
+    font-weight: 300;
+    color: rgba(255,180,120,0.65);
+    letter-spacing: 3px;
+    animation: fadeInUp 0.8s ease-out 0.9s both;
+  }
+  @keyframes fadeInUp {
+    0% { opacity: 0; transform: translateY(16px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+  .scene {
+    perspective: 1200px;
+    width: min(360px, 82vw);
+    height: min(420px, 55vh);
+    position: relative;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .envelope {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 65%;
+    border-radius: 4px 4px 12px 12px;
+    overflow: hidden;
+    z-index: 4;
+  }
+  .envelope-back {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(175deg, #3a2a1f 0%, #2a1d15 100%);
+    border: 1px solid rgba(255,180,120,0.12);
+    border-radius: 4px 4px 12px 12px;
+  }
+  .envelope-front {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 70%;
+    background: linear-gradient(170deg, #4a382a 0%, #2e2018 100%);
+    clip-path: polygon(0 40%, 50% 0%, 100% 40%, 100% 100%, 0 100%);
+    z-index: 5;
+    border-radius: 0 0 12px 12px;
+    border: 1px solid rgba(255,180,120,0.08);
+  }
+  .flap {
+    position: absolute;
+    top: 35%;
+    width: 100%;
+    height: 42%;
+    transform-origin: top center;
+    z-index: 6;
+    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .opened .flap { transform: rotateX(-180deg); }
+  .flap-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+  }
+  .flap-front {
+    background: linear-gradient(175deg, #3d2c20 0%, #2a1d15 100%);
+    clip-path: polygon(0 0, 50% 100%, 100% 0);
+  }
+  .flap-back {
+    background: linear-gradient(5deg, #4a382a 0%, #352518 100%);
+    clip-path: polygon(0 0, 50% 100%, 100% 0);
+    transform: rotateX(180deg);
+  }
+  .seal {
+    position: absolute;
+    bottom: -18px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #F0D080, #C9A44A 40%, #A07828 70%, #8B6914);
+    z-index: 7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 16px rgba(200,160,60,0.4), inset 0 1px 2px rgba(255,240,180,0.5), inset 0 -2px 4px rgba(100,70,20,0.4);
+    transition: opacity 0.3s, transform 0.5s;
+    border: 1.5px solid rgba(255,220,140,0.3);
+  }
+  .opened .seal { opacity: 0; transform: translateX(-50%) scale(0.5); }
+  .seal-text {
+    color: rgba(60,40,10,0.9);
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+    line-height: 1.2;
+    text-align: center;
+    text-shadow: 0 1px 0 rgba(255,240,180,0.4);
+  }
+  .card-container {
+    position: absolute;
+    top: 42%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    height: 52%;
+    z-index: 3;
+    overflow: hidden;
+  }
+  .card {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(170deg, #2a1f18 0%, #1A1A1A 100%);
+    border-radius: 10px;
+    border: 1px solid rgba(255,180,120,0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    gap: 4px;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.5);
+  }
+  .card .mini-brand {
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: rgba(255,180,120,0.6);
+  }
+  .card .mini-amount {
+    font-family: 'Playfair Display', serif;
+    font-size: 56px;
+    font-weight: 700;
+    color: #FDFAF6;
+    line-height: 1;
+  }
+  .card .mini-unit {
+    font-size: 15px;
+    color: rgba(255,255,255,0.5);
+    font-weight: 300;
+  }
+  .hint {
+    color: rgba(255,255,255,0.7);
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: 4px;
+    animation: hintPulse 2s ease-in-out infinite;
+    text-shadow: 0 0 20px rgba(255,180,120,0.3);
+  }
+  @keyframes hintPulse {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+  }
+  .coupon-reveal {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 50;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.6s 0.4s;
+    padding: 20px;
+    overflow-y: auto;
+  }
+  .opened .coupon-reveal {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .coupon-full {
+    width: min(420px, 92vw);
+    background: linear-gradient(170deg, #2a1f18 0%, #1A1A1A 100%);
+    border-radius: 20px;
+    border: 1px solid rgba(255,180,120,0.12);
+    padding: 36px 28px 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 20px 80px rgba(0,0,0,0.6), 0 0 120px rgba(255,73,16,0.08);
+    transform: translateY(40px) scale(0.9);
+    transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.5s;
+    position: relative;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .opened .coupon-full { transform: translateY(0) scale(1); }
+  .coupon-full::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 30% 0%, rgba(255,73,16,0.1) 0%, transparent 50%),
+      radial-gradient(ellipse at 70% 100%, rgba(255,120,60,0.06) 0%, transparent 50%);
+    pointer-events: none;
+  }
+  .coupon-full .c-brand-en {
+    font-size: 13px;
+    letter-spacing: 7px;
+    color: rgba(255,180,120,0.6);
+    position: relative;
+  }
+  .coupon-full .c-brand-kr {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 6px;
+    color: #FDFAF6;
+    margin-bottom: 16px;
+    position: relative;
+  }
+  .coupon-full .c-label {
+    font-size: 15px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 4px;
+    margin-bottom: 4px;
+    position: relative;
+  }
+  .coupon-full .c-amount {
+    font-family: 'Playfair Display', serif;
+    font-size: min(100px, 20vw);
+    font-weight: 700;
+    color: #FDFAF6;
+    line-height: 1;
+    position: relative;
+  }
+  .coupon-full .c-unit {
+    font-size: 26px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 4px;
+    position: relative;
+  }
+  .coupon-full .c-discount {
+    font-size: 18px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 6px;
+    margin-bottom: 20px;
+    position: relative;
+  }
+  .coupon-full .c-divider {
+    width: 80%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,180,120,0.25), transparent);
+    margin-bottom: 20px;
+    position: relative;
+  }
+  .coupon-full .c-code-hint {
+    font-size: 14px;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    position: relative;
+  }
+  .coupon-full .c-code-box {
+    border: 1.5px solid rgba(255,73,16,0.6);
+    border-radius: 12px;
+    padding: 14px 44px;
+    background: rgba(255,73,16,0.06);
+    margin-bottom: 16px;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+    position: relative;
+  }
+  .coupon-full .c-code-box:active { transform: scale(0.97); }
+  .coupon-full .c-code {
+    font-family: 'Playfair Display', serif;
+    font-size: min(44px, 10vw);
+    font-weight: 700;
+    color: #FF4910;
+    letter-spacing: 12px;
+    line-height: 1;
+  }
+  .coupon-full .c-copied {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(255,73,16,0.95);
+    color: #fff;
+    padding: 8px 24px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+  }
+  .coupon-full .c-copied.show { opacity: 1; }
+  .coupon-full .c-condition {
+    font-size: 16px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.4);
+    position: relative;
+  }
+  .coupon-full .c-condition strong {
+    color: rgba(255,180,120,0.7);
+    font-weight: 500;
+  }
+  .coupon-full .c-footer {
+    margin-top: 14px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    position: relative;
+  }
+  .coupon-full .c-footer span {
+    font-size: 13px;
+    color: rgba(255,255,255,0.25);
+    letter-spacing: 2px;
+  }
+  .coupon-full .c-footer .dot {
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: rgba(255,180,120,0.4);
+    display: inline-block;
+  }
+  .cta-btn {
+    margin-top: 20px;
+    padding: 16px 48px;
+    background: #FF4910;
+    color: #fff;
+    border: none;
+    border-radius: 14px;
+    font-size: 18px;
+    font-weight: 700;
+    font-family: 'Noto Sans KR', sans-serif;
+    letter-spacing: 2px;
+    cursor: pointer;
+    box-shadow: 0 4px 24px rgba(255,73,16,0.3);
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.5s 1s, transform 0.5s 1s, background 0.2s;
+    text-decoration: none;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+  .opened .cta-btn { opacity: 1; transform: translateY(0); }
+  .cta-btn:active { background: #e63e08; }
+  .particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 100;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .opened .particles { opacity: 1; }
+  .particle {
+    position: absolute;
+    border-radius: 50%;
+    top: 40%;
+    left: 50%;
+  }
+  @keyframes particleBurst {
+    0% { transform: translate(0, 0) scale(1); opacity: 1; }
+    100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="before-open">
+  <div class="welcome-msg">
+    <p class="welcome-sub">제철삼촌이 준비한</p>
+    <p class="welcome-main">조카님을 위한 특별한 선물</p>
+    <p class="welcome-sub2">찾아주셔서 정말 감사합니다</p>
+  </div>
+  <div class="scene" onclick="openEnvelope()">
+    <div class="flap">
+      <div class="flap-face flap-front"></div>
+      <div class="flap-face flap-back"></div>
+      <div class="seal"><span class="seal-text">제철<br>삼촌</span></div>
+    </div>
+    <div class="card-container">
+      <div class="card">
+        <span class="mini-brand">JAECHEOL UNCLE</span>
+        <span class="mini-amount">3,000</span>
+        <span class="mini-unit">원 할인</span>
+      </div>
+    </div>
+    <div class="envelope">
+      <div class="envelope-back"></div>
+      <div class="envelope-front"></div>
+    </div>
+  </div>
+  <div class="hint">탭해서 열어보세요</div>
+</div>
+<div class="coupon-reveal">
+  <div class="coupon-full">
+    <span class="c-brand-en">JAECHEOL UNCLE</span>
+    <span class="c-brand-kr">제 철 삼 촌</span>
+    <span class="c-label">FIRST ORDER COUPON</span>
+    <span class="c-amount">3,000</span>
+    <span class="c-unit">원</span>
+    <span class="c-discount">DISCOUNT</span>
+    <div class="c-divider"></div>
+    <span class="c-code-hint">주문 시 아래 코드를 입력하세요</span>
+    <div class="c-code-box" onclick="copyCode(event)">
+      <span class="c-code">FIRST</span>
+      <div class="c-copied" id="copiedMsg">복사 완료!</div>
+    </div>
+    <div class="c-condition">
+      <strong>20,000원</strong> 이상 구매 시 &nbsp;·&nbsp; 1인 1회
+    </div>
+    <div class="c-footer">
+      <span>jaecheol.com</span>
+      <span class="dot"></span>
+      <span>@jaecheol.uncle</span>
+    </div>
+  </div>
+  <a href="https://jaecheol.com" target="_blank" class="cta-btn">쇼핑하러 가기</a>
+</div>
+<div class="particles" id="particles"></div>
+<script>
+  let isOpened = false;
+  function openEnvelope() {
+    if (isOpened) return;
+    isOpened = true;
+    document.body.classList.add('opened');
+    createParticles();
+  }
+  function copyCode(e) {
+    e.stopPropagation();
+    navigator.clipboard.writeText('FIRST').then(() => {
+      const msg = document.getElementById('copiedMsg');
+      msg.classList.add('show');
+      setTimeout(() => msg.classList.remove('show'), 1500);
+    });
+  }
+  function createParticles() {
+    const container = document.getElementById('particles');
+    const colors = ['#FF4910', '#FFB878', '#FF6030', '#FDFAF6', '#FFD4A0'];
+    for (let i = 0; i < 40; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      const angle = (Math.PI * 2 * i) / 40 + (Math.random() - 0.5) * 0.5;
+      const dist = 100 + Math.random() * 200;
+      p.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+      p.style.setProperty('--ty', (Math.sin(angle) * dist - 80) + 'px');
+      p.style.background = colors[Math.floor(Math.random() * colors.length)];
+      const size = (3 + Math.random() * 5) + 'px';
+      p.style.width = size;
+      p.style.height = size;
+      p.style.animation = `particleBurst ${0.6 + Math.random() * 0.8}s cubic-bezier(0.2, 0.8, 0.3, 1) ${Math.random() * 0.2}s forwards`;
+      container.appendChild(p);
+    }
+  }
+</script>
+</body>
+</html>

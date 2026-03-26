@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <radialGradient id="glow1" cx="30%" cy="0%" r="50%">
+      <stop offset="0%" stop-color="#FF4910" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#FF4910" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="70%" cy="100%" r="50%">
+      <stop offset="0%" stop-color="#FF6030" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#FF6030" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="divider" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFB478" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#FFB478" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#FFB478" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#1A1A1A"/>
+  <rect width="1200" height="630" fill="url(#glow1)"/>
+  <rect width="1200" height="630" fill="url(#glow2)"/>
+
+  <!-- Brand -->
+  <text x="600" y="160" text-anchor="middle" fill="#FFB478" font-family="Arial,sans-serif" font-size="20" letter-spacing="8" opacity="0.7">JAECHEOL UNCLE</text>
+  <text x="600" y="210" text-anchor="middle" fill="#FDFAF6" font-family="Arial,sans-serif" font-size="40" font-weight="700" letter-spacing="8">제 철 삼 촌</text>
+
+  <!-- Subtitle -->
+  <text x="600" y="270" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="22" letter-spacing="4" opacity="0.5">특별한 선물이 도착했어요</text>
+
+  <!-- Divider -->
+  <rect x="400" y="300" width="400" height="1" fill="url(#divider)"/>
+
+  <!-- Amount -->
+  <text x="600" y="420" text-anchor="middle" fill="#FDFAF6" font-family="Georgia,serif" font-size="120" font-weight="700">3,000</text>
+  <text x="600" y="465" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="24" letter-spacing="3" opacity="0.5">원 할인 쿠폰</text>
+
+  <!-- Bottom -->
+  <text x="600" y="560" text-anchor="middle" fill="#FF4910" font-family="Arial,sans-serif" font-size="22" font-weight="700" letter-spacing="3">탭해서 열어보세요</text>
+</svg>
